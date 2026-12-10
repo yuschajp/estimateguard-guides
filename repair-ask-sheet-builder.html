@@ -50,6 +50,7 @@ td.range{white-space:nowrap}
 .trace li{margin-bottom:2px}
 .footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 .footer a{color:var(--accent);font-weight:700}
+#printNote a{color:var(--accent);font-weight:700}
 .empty{color:var(--muted);font-size:14px;text-align:center;padding:28px 10px}
 @media print{
   body{padding:0}
@@ -268,9 +269,10 @@ document.getElementById("metro").onchange=()=>{
 ["buyer","property"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 document.getElementById("printBtn").onclick=()=>window.print();
 // The print dialog is blocked inside Claude's artifact sandbox, so show the
-// way out there — but never on the hosted page itself, where it would link
-// to the page you're already on.
-if(!/github\.io$/.test(location.hostname||"")){
+// way out there — but only when the page is framed (the artifact), never
+// when it's the top-level page: the hosted page, the file opened from disk,
+// or a future custom domain, where printing works and the line would be wrong.
+if(window.self!==window.top){
   document.getElementById("printNote").style.display="block";
 }
 render();
