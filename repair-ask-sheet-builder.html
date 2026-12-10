@@ -116,6 +116,7 @@ td.range{white-space:nowrap}
 <div class="btn-row no-print" style="margin-top:24px">
   <button class="btn btn-accent" id="printBtn">Print / save as PDF</button>
 </div>
+<p class="hint no-print" id="printNote" style="display:none;margin-top:10px">Printing is blocked in this preview. <a href="https://yuschajp.github.io/estimateguard-guides/repair-ask-sheet-builder.html" target="_blank" rel="noopener">Open the printable version</a>.</p>
 
 <p class="footer no-print">Built with EstimateGuard. Want the full sheet &mdash; 22 metros, matched &amp; checked for you? <a href="https://buy.stripe.com/28E3cw4vS172eW02wV7N604" target="_blank" rel="noopener">Get the $99 Repair Ask Sheet</a> &middot; <a href="https://yuschajp.github.io/estimateguard-guides/" target="_blank" rel="noopener">See samples</a></p>
 
@@ -266,6 +267,12 @@ document.getElementById("metro").onchange=()=>{
 };
 ["buyer","property"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 document.getElementById("printBtn").onclick=()=>window.print();
+// The print dialog is blocked inside Claude's artifact sandbox, so show the
+// way out there — but never on the hosted page itself, where it would link
+// to the page you're already on.
+if(!/github\.io$/.test(location.hostname||"")){
+  document.getElementById("printNote").style.display="block";
+}
 render();
 </script>
 </body>
